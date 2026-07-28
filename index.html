@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Acheampong | Engineer, Founder, Developer Advocate</title>
+<meta name="description" content="Emmanuel Acheampong: forward-deployed engineer and developer advocate. Former co-founder and Head of AI at yShade.ai. I build integrations, benchmark them under real load, and write about what actually determines cost and latency.">
+<meta name="author" content="Emmanuel Acheampong">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emmanuel Acheampong | Engineer, Founder, Developer Advocate">
+<meta property="og:description" content="Forward-deployed engineer and developer advocate. I build integrations, benchmark them under real load, and write about what actually determines cost and latency.">
+<meta property="og:url" content="https://acheamponge.github.io/">
+<!-- TODO: add a 1200x630 og-image.png to the repo root -->
+<meta property="og:image" content="https://acheamponge.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@achampiong">
+<meta name="twitter:title" content="Emmanuel Acheampong | Engineer, Founder, Developer Advocate">
+<meta name="twitter:description" content="Forward-deployed engineer and developer advocate.">
+<meta name="twitter:image" content="https://acheamponge.github.io/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THEME TOKENS: retheme the whole site from here
+   ============================================================ */
+:root {
+  /* Accent: electric lime. Change --accent + --accent-dim together. */
+  --accent:      #a3e635;
+  --accent-dim:  #84cc16;
+  --accent-glow: rgba(163, 230, 53, 0.15);
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout */
+  --maxw: 1100px;
+  --radius: 16px;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.5s;
+
+  /* Glass: blur strength lives here */
+  --glass-blur: 16px;
+  --glass-blur-strong: 22px;
+}
+
+/* ---------- Dark theme (default) ---------- */
+[data-theme="dark"] {
+  --bg:         #0a0b0d;
+  --bg-deep:    #06070a;
+  --text:       #e9edf2;
+  --text-mid:   #9aa4b2;
+  --text-dim:   #6b7482;
+
+  --glass:         rgba(255, 255, 255, 0.045);
+  --glass-hover:   rgba(255, 255, 255, 0.075);
+  --glass-brd:     rgba(255, 255, 255, 0.10);
+  --glass-brd-lit: rgba(255, 255, 255, 0.20);
+  --glass-hi:      rgba(255, 255, 255, 0.22);
+  --hairline:      rgba(255, 255, 255, 0.08);
+  --shadow:        0 1px 1px rgba(0,0,0,.4), 0 12px 40px rgba(0,0,0,.45);
+
+  --glass-solid:   #101216;
+  --scrim:         rgba(10, 11, 13, 0.72);
+}
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  --bg:         #f7f8f6;
+  --bg-deep:    #eef1ec;
+  --text:       #14161a;
+  --text-mid:   #4a5260;
+  --text-dim:   #6b7482;
+
+  --glass:         rgba(255, 255, 255, 0.58);
+  --glass-hover:   rgba(255, 255, 255, 0.80);
+  --glass-brd:     rgba(20, 22, 26, 0.10);
+  --glass-brd-lit: rgba(20, 22, 26, 0.20);
+  --glass-hi:      rgba(255, 255, 255, 0.85);
+  --hairline:      rgba(20, 22, 26, 0.09);
+  --shadow:        0 1px 1px rgba(20,22,26,.05), 0 12px 32px rgba(20,22,26,.08);
+
+  --glass-solid:   #ffffff;
+  --scrim:         rgba(247, 248, 246, 0.78);
+
+  --accent:      #4d7c0f;   /* darkened for WCAG AA on light */
+  --accent-dim:  #3f6212;
+  --accent-glow: rgba(77, 124, 15, 0.12);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.022em; margin: 0; font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--font-mono); }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: #0a0b0d;
+  padding: .6rem 1rem; z-index: 200; font-weight: 600; border-radius: 0 0 8px 0;
+}
+.skip:focus { left: 0; }
+
+/* ============================================================
+   AMBIENT MESH: the layer the glass refracts
+   ============================================================ */
+.mesh { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg-deep); pointer-events: none; }
+.mesh span { position: absolute; display: block; border-radius: 50%; filter: blur(72px); will-change: transform; }
+.mesh .b1 { width: 46vw; height: 46vw; top: -12vw; left: -6vw; background: var(--accent); opacity: .16; animation: float1 26s var(--ease) infinite alternate; }
+.mesh .b2 { width: 38vw; height: 38vw; top: 34vh; right: -10vw; background: #3b82f6; opacity: .12; animation: float2 32s var(--ease) infinite alternate; }
+.mesh .b3 { width: 42vw; height: 42vw; bottom: -14vw; left: 22vw; background: #8b5cf6; opacity: .10; animation: float3 38s var(--ease) infinite alternate; }
+[data-theme="light"] .mesh .b1 { opacity: .22; }
+[data-theme="light"] .mesh .b2 { opacity: .16; }
+[data-theme="light"] .mesh .b3 { opacity: .14; }
+
+@keyframes float1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(6vw, 5vh, 0) scale(1.14); } }
+@keyframes float2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-7vw, -6vh, 0) scale(1.1); } }
+@keyframes float3 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(4vw, -7vh, 0) scale(1.18); } }
+
+/* Faint grid for a technical, engineered feel */
+.mesh::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
+  opacity: .55;
+}
+
+/* ============================================================
+   GLASS PRIMITIVE
+   ============================================================ */
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+/* Specular top edge: the detail that reads as glass, not grey box */
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, var(--glass-hi), transparent 42%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .8;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, header, .btn-ghost, .ico, .eyebrow { background: var(--glass-solid) !important; }
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(180%);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease);
+}
+header.scrolled { border-bottom-color: var(--glass-brd); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+.brand {
+  font-family: var(--font-mono); font-size: .875rem; font-weight: 500;
+  text-decoration: none; letter-spacing: -0.01em;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+.brand .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); flex: none; }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a { font-size: .875rem; color: var(--text-mid); text-decoration: none; transition: color .2s var(--ease); }
+.nav-links a:hover { color: var(--text); }
+@media (max-width: 760px) { .nav-links a[data-hide-sm] { display: none; } }
+
+.toggle {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; padding: 0;
+  background: var(--glass); color: var(--text-mid);
+  border: 1px solid var(--glass-brd); border-radius: 10px; cursor: pointer;
+  transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.toggle:hover { color: var(--text); border-color: var(--glass-brd-lit); background: var(--glass-hover); }
+.toggle svg { width: 16px; height: 16px; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero { padding: clamp(4.5rem, 13vh, 8.5rem) 0 clamp(3.5rem, 9vh, 6rem); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--font-mono); font-size: .74rem; letter-spacing: .05em;
+  color: var(--text-mid); text-transform: uppercase;
+  padding: .42rem .85rem; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--glass-brd);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  margin-bottom: 1.7rem;
+}
+.eyebrow .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 1.2rem; }
+.hero .lede { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--text); line-height: 1.45; max-width: 42ch; margin-bottom: 1.5rem; letter-spacing: -0.015em; }
+.hero .sub { color: var(--text-mid); max-width: 64ch; }
+.hero .sub a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--glass-brd-lit); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.hero .sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.hero-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.4rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .9rem; font-weight: 500; text-decoration: none;
+  padding: .66rem 1.1rem; border-radius: 11px; border: 1px solid var(--glass-brd);
+  transition: transform .2s var(--ease), background-color .2s var(--ease),
+              border-color .2s var(--ease), color .2s var(--ease);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--accent); color: #0a0b0d; border-color: var(--accent); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-dim); border-color: var(--accent-dim); transform: translateY(-2px); }
+.btn-ghost { color: var(--text-mid); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn-ghost:hover { color: var(--text); border-color: var(--glass-brd-lit); background: var(--glass-hover); transform: translateY(-2px); }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section { padding-block: clamp(3.25rem, 8vh, 5.5rem); }
+section + section { border-top: 1px solid var(--hairline); }
+
+.sec-head { margin-bottom: 2.5rem; }
+.sec-num { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); letter-spacing: .06em; display: block; margin-bottom: .7rem; }
+.sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.05rem); margin-bottom: .6rem; }
+.sec-head p { color: var(--text-mid); max-width: 62ch; }
+
+/* ---------- about: prose + timeline ---------- */
+.about { display: grid; gap: 1rem; }
+@media (min-width: 860px) { .about { grid-template-columns: 1.35fr 1fr; align-items: start; } }
+.about-prose { padding: 1.6rem; display: grid; gap: 1rem; }
+.about-prose p { color: var(--text-mid); }
+.about-prose strong { color: var(--text); font-weight: 600; }
+.about-prose a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--glass-brd-lit); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.about-prose a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.facts { padding: 1.6rem; display: grid; gap: 1.1rem; align-content: start; }
+.fact { display: grid; gap: .15rem; }
+.fact dt { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--text-dim); }
+.fact dd { margin: 0; font-size: .93rem; }
+
+/* ---------- approach loop ---------- */
+.loop { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.step { padding: 1.4rem; transition: transform .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease); }
+.step:hover { transform: translateY(-3px); background: var(--glass-hover); border-color: var(--glass-brd-lit); }
+.step .n { font-family: var(--font-mono); font-size: .7rem; color: var(--accent); display: inline-block; margin-bottom: .85rem; letter-spacing: .08em; }
+.step h3 { font-size: 1rem; margin-bottom: .45rem; }
+.step p { color: var(--text-mid); font-size: .88rem; line-height: 1.6; }
+
+.fd-note { margin-top: 1rem; padding: 1.35rem; }
+.fd-note p { color: var(--text-mid); font-size: .93rem; max-width: 74ch; }
+.fd-note strong { color: var(--text); font-weight: 600; }
+
+/* ---------- project cards ---------- */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card { display: flex; flex-direction: column; padding: 1.35rem; text-decoration: none; transition: transform .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease); }
+.card:hover { transform: translateY(-3px); background: var(--glass-hover); border-color: var(--glass-brd-lit); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; margin-bottom: .6rem; }
+.card h3 { font-family: var(--font-mono); font-size: .95rem; font-weight: 500; letter-spacing: -0.01em; word-break: break-word; transition: color .2s var(--ease); }
+.card:hover h3 { color: var(--accent); }
+.card .arrow { color: var(--text-dim); flex: none; transition: transform .28s var(--ease), color .28s var(--ease); }
+.card .arrow svg { width: 15px; height: 15px; display: block; }
+.card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+.card p { color: var(--text-mid); font-size: .9rem; line-height: 1.6; flex: 1; }
+.card-foot {
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+  margin-top: 1.15rem; padding-top: .9rem; border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono); font-size: .72rem; color: var(--text-dim);
+}
+.tag { display: inline-flex; align-items: center; gap: .35rem; }
+.tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lang-color, var(--text-dim)); }
+.stars { display: none; align-items: center; gap: .3rem; }
+.stars.on { display: inline-flex; }
+.stars svg { width: 12px; height: 12px; }
+
+.upstream { margin-top: 1rem; padding: 1.3rem 1.35rem; }
+.upstream h3 { font-size: .76rem; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); margin-bottom: .9rem; }
+.upstream ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.upstream li { display: flex; gap: .65rem; font-size: .9rem; color: var(--text-mid); }
+.upstream li::before { content: '↗'; color: var(--accent); flex: none; font-size: .85rem; line-height: 1.6; }
+.upstream a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--glass-brd-lit); transition: border-color .2s var(--ease), color .2s var(--ease); }
+.upstream a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- writing / talks ---------- */
+.posts { display: grid; gap: .8rem; }
+.post { display: grid; gap: .4rem; padding: 1.35rem; text-decoration: none; transition: transform .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease); }
+.post:hover { transform: translateY(-2px); background: var(--glass-hover); border-color: var(--glass-brd-lit); }
+.post-meta { font-family: var(--font-mono); font-size: .72rem; color: var(--text-dim); letter-spacing: .03em; }
+.post h3 { font-size: 1.06rem; font-weight: 600; transition: color .2s var(--ease); }
+.post:hover h3 { color: var(--accent); }
+.post p { color: var(--text-mid); font-size: .93rem; max-width: 72ch; }
+
+.talk { display: grid; gap: .4rem; padding: 1.35rem; transition: background-color .28s var(--ease); }
+.talk:hover { background: var(--glass-hover); }
+.talk h3 { font-size: 1.02rem; font-weight: 600; }
+.talk p { color: var(--text-mid); font-size: .92rem; max-width: 72ch; }
+.venues { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
+.venue {
+  font-family: var(--font-mono); font-size: .7rem; color: var(--text-dim);
+  padding: .22rem .55rem; border-radius: 6px;
+  border: 1px solid var(--glass-brd); background: var(--glass);
+}
+
+/* ---------- interests ---------- */
+.interests { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.interest { padding: 1.35rem; transition: transform .28s var(--ease), background-color .28s var(--ease); }
+.interest:hover { transform: translateY(-2px); background: var(--glass-hover); }
+.interest h3 { font-size: .95rem; margin-bottom: .4rem; }
+.interest p { color: var(--text-mid); font-size: .88rem; }
+
+/* ---------- contact ---------- */
+.contact-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.75rem; }
+.ico {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .62rem 1rem; border-radius: 11px;
+  border: 1px solid var(--glass-brd); background: var(--glass);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--text-mid); text-decoration: none;
+  font-size: .87rem; font-family: var(--font-mono);
+  transition: color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease), background-color .2s var(--ease);
+}
+.ico:hover { color: var(--accent); border-color: var(--accent); background: var(--glass-hover); transform: translateY(-2px); }
+.ico svg { width: 16px; height: 16px; flex: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 2.25rem; color: var(--text-dim); font-size: .82rem; }
+footer .inner { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(16px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.reveal.d1.in { transition-delay: .06s; }
+.reveal.d2.in { transition-delay: .12s; }
+.reveal.d3.in { transition-delay: .18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001s !important; animation-iteration-count: 1 !important;
+    transition-duration: .001s !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .mesh span { animation: none; }
+}
+
+/* Mobile: dial back blur cost */
+@media (max-width: 620px) {
+  :root { --glass-blur: 12px; --glass-blur-strong: 16px; }
+  .mesh span { filter: blur(56px); }
+}
+
+/* ===== Subtle 90s arcade accents ===== */
+/* Blinking terminal cursor at the end of the hero lede */
+.hero .lede::after {
+  content: "";
+  display: inline-block;
+  width: .55em; height: 1.05em;
+  margin-left: .18em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink-cursor 1.06s steps(1) infinite;
+}
+@keyframes blink-cursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Faint CRT scanlines over the ambient mesh, dark mode only */
+.scanlines {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,.14) 3px 4px);
+  opacity: .35;
+  mix-blend-mode: overlay;
+}
+[data-theme="light"] .scanlines { display: none; }
+
+/* Pixel-step hover on buttons: snaps instead of glides, like a sprite */
+.btn:hover { transition-timing-function: steps(3, end); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); }
+.btn:active { transform: translate(0, 0); box-shadow: 1px 1px 0 var(--accent); }
+
+/* Section numbers get a retro "level" prefix on hover */
+.sec-head:hover .sec-num::before { content: "▸ "; color: var(--accent); }
+
+/* Konami retro mode: pixel vibes everywhere, still readable */
+body.retro { --accent: #22d3ee; }
+body.retro .mesh span { animation-duration: 6s; }
+body.retro h1, body.retro h2 { text-shadow: 3px 3px 0 rgba(34, 211, 238, .35); }
+body.retro .glass { border-radius: 4px; }
+body.retro .scanlines { opacity: .6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .lede::after { animation: none; opacity: 1; }
+}
+
+/* ===== 90s ARCADE LAYER ===== */
+
+/* Pixel font accents in small doses */
+.eyebrow, .sec-num { font-family: 'Press Start 2P', 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .08em; line-height: 1.8; }
+
+/* Twinkling pixel starfield behind everything */
+.starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.starfield i {
+  position: absolute; width: 3px; height: 3px; background: var(--accent);
+  animation: star-twinkle 2.4s steps(2) infinite;
+}
+.starfield i:nth-child(3n)  { animation-delay: .6s;  width: 2px; height: 2px; opacity: .8; }
+.starfield i:nth-child(4n)  { animation-delay: 1.2s; background: #22d3ee; }
+.starfield i:nth-child(5n)  { animation-delay: 1.8s; width: 4px; height: 4px; }
+.starfield i:nth-child(7n)  { background: #f472b6; }
+@keyframes star-twinkle { 0%, 40% { opacity: 1; } 50%, 90% { opacity: .15; } 100% { opacity: 1; } }
+[data-theme="light"] .starfield { opacity: .35; }
+
+/* Synthwave grid floor at the bottom of the hero */
+.gridfloor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 180px;
+  pointer-events: none; overflow: hidden;
+  perspective: 220px; z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+          mask-image: linear-gradient(to bottom, transparent, #000 45%);
+}
+.gridfloor::before {
+  content: ""; position: absolute; left: -50%; right: -50%; top: 0; bottom: -60%;
+  background:
+    repeating-linear-gradient(to right, color-mix(in srgb, var(--accent) 55%, transparent) 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent) 55%, transparent) 0 2px, transparent 2px 48px);
+  transform: rotateX(62deg);
+  transform-origin: top center;
+  animation: grid-rush 1.4s linear infinite;
+  opacity: .5;
+}
+@keyframes grid-rush { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 48px; } }
+.hero { position: relative; }
+
+/* PRESS START blink under the hero buttons */
+.press-start {
+  font-family: 'Press Start 2P', monospace; font-size: .58rem; letter-spacing: .14em;
+  color: var(--accent); margin-top: 2rem;
+  animation: blink-cursor 1.2s steps(1) infinite;
+  cursor: pointer; user-select: none;
+}
+
+/* ===== The Last Mile: a pixel engineer carries the model from LAB to PROD ===== */
+.deployer {
+  position: fixed; bottom: 10px; left: -72px; z-index: 60; pointer-events: none;
+  width: 6px; height: 6px;
+  animation: deploy-walk 16s linear infinite, deploy-bob .5s steps(2) infinite;
+  animation-delay: 2s, 2s;
+}
+/* Sprite drawn in box-shadow, 6px grid: engineer (lime) carrying a crate (cyan "model") */
+.deployer::before {
+  content: ""; position: absolute; width: 6px; height: 6px;
+  box-shadow:
+    /* head */        6px -30px 0 var(--accent), 12px -30px 0 var(--accent),
+    /* eyes/visor */  12px -24px 0 #22d3ee, 6px -24px 0 var(--accent),
+    /* torso */       6px -18px 0 var(--accent), 12px -18px 0 var(--accent),
+    /* arms forward holding crate */ 18px -18px 0 var(--accent), 18px -12px 0 var(--accent),
+    /* crate: the model being deployed */
+    24px -24px 0 #22d3ee, 30px -24px 0 #22d3ee,
+    24px -18px 0 #0e7490, 30px -18px 0 #22d3ee,
+    24px -12px 0 #22d3ee, 30px -12px 0 #0e7490,
+    /* hips */        6px -12px 0 var(--accent), 12px -12px 0 var(--accent);
+}
+/* Legs: two-frame walk cycle */
+.deployer::after {
+  content: ""; position: absolute; width: 6px; height: 6px;
+  animation: deploy-legs .5s steps(1) infinite;
+  box-shadow: 3px -6px 0 var(--accent), 12px -6px 0 var(--accent), 0 0 0 var(--accent), 15px 0 0 var(--accent);
+}
+@keyframes deploy-legs {
+  0%, 100% { box-shadow: 3px -6px 0 var(--accent), 12px -6px 0 var(--accent), 0 0 0 var(--accent), 15px 0 0 var(--accent); }
+  50%      { box-shadow: 6px -6px 0 var(--accent), 9px -6px 0 var(--accent), 6px 0 0 var(--accent), 9px 0 0 var(--accent); }
+}
+@keyframes deploy-bob { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 2px; } }
+@keyframes deploy-walk {
+  0%   { transform: translateX(0); }
+  /* pause mid-screen: debugging in the field */
+  44%  { transform: translateX(46vw); }
+  52%  { transform: translateX(46vw); }
+  100% { transform: translateX(calc(100vw + 140px)); }
+}
+/* "?" thought bubble during the mid-field debug pause */
+.deployer .debug {
+  position: absolute; left: 6px; top: -48px;
+  font-family: 'Press Start 2P', monospace; font-size: 8px; color: #f472b6;
+  opacity: 0;
+  animation: debug-think 16s linear infinite; animation-delay: 2s;
+}
+@keyframes debug-think { 0%, 43%, 53%, 100% { opacity: 0; } 45%, 51% { opacity: 1; } }
+
+/* LAB and PROD endpoints anchoring the journey */
+.endpoint {
+  position: fixed; bottom: 10px; z-index: 59; pointer-events: none;
+  font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--text-mid);
+  text-align: center; line-height: 1.6;
+}
+.endpoint .pix { display: block; width: 6px; height: 6px; margin: 0 auto 6px; }
+.endpoint.lab { left: 10px; }
+.endpoint.lab .pix { box-shadow: 0 -6px 0 #f472b6, -6px 0 0 #f472b6, 0 0 0 #f472b6, 6px 0 0 #f472b6, -6px -12px 0 #f472b6, 6px -12px 0 #f472b6; }
+.endpoint.prod { right: 10px; }
+.endpoint.prod .pix { box-shadow: 0 -6px 0 #22d3ee, -6px -6px 0 #22d3ee, 6px -6px 0 #22d3ee, -6px 0 0 #22d3ee, 0 0 0 #22d3ee, 6px 0 0 #22d3ee, 0 -12px 0 #22d3ee; }
+@media (max-width: 720px) { .endpoint { display: none; } }
+
+/* Sections pop in like sprites: chunky 3-step entrance */
+.reveal.in { transition-timing-function: steps(4, end), steps(4, end); }
+
+/* Coin-spin on the brand dot when hovering the logo */
+.brand:hover .dot { animation: coin-spin .5s steps(4) infinite; }
+@keyframes coin-spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+
+/* Glowing neon pulse on primary button */
+.btn-primary { animation: neon-pulse 2.2s ease-in-out infinite; }
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50% { box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent); }
+}
+.btn-primary:hover { animation: none; }
+
+/* Score popup when the Konami code fires */
+.score-pop {
+  position: fixed; top: 18vh; left: 50%; transform: translateX(-50%);
+  font-family: 'Press Start 2P', monospace; font-size: 1rem; color: var(--accent);
+  text-shadow: 3px 3px 0 rgba(0,0,0,.6); z-index: 100; pointer-events: none;
+  animation: score-rise 1.6s steps(8) forwards;
+}
+@keyframes score-rise { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -80px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield i, .gridfloor::before, .deployer, .deployer::before, .deployer::after, .deployer .debug, .press-start, .btn-primary { animation: none !important; }
+  .deployer, .endpoint { display: none; }
+}
+@media (max-width: 620px) {
+  .gridfloor { height: 110px; }
+  .eyebrow, .sec-num { font-size: .5rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mesh" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="starfield" aria-hidden="true"></div>
+<div class="deployer" aria-hidden="true"><span class="debug">?</span></div>
+<div class="endpoint lab" aria-hidden="true"><span class="pix"></span>LAB</div>
+<div class="endpoint prod" aria-hidden="true"><span class="pix"></span>PROD</div>
+
+<header id="hdr">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>emmanuel&nbsp;acheampong</a>
+    <div class="nav-links">
+      <a href="#about" data-hide-sm>About</a>
+      <a href="#work">Work</a>
+      <a href="#writing" data-hide-sm>Writing</a>
+      <a href="#speaking" data-hide-sm>Speaking</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" id="themeBtn" type="button" aria-label="Switch to light theme" aria-live="polite">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>DevRel Engineering · Forward Deployed Engineering</p>
+    <h1 class="reveal d1">Emmanuel<br>Acheampong</h1>
+    <p class="lede reveal d2">I work the last mile of AI, where frontier research becomes production.</p>
+    <p class="sub reveal d2">Founding member of the Managed AI DevRel team at <a href="https://www.crusoe.ai" target="_blank" rel="noopener">Crusoe</a>, working forward deployed: embedded with engineers, building alongside them, turning managed inference into systems that power frontier models. Formerly co-founder and Head of AI at <a href="https://www.yshade.ai" target="_blank" rel="noopener">yShade.ai</a> (Google for Startups Black Founders Accelerator '24). Recipient of the O-1 and EB-1A (Extraordinary Ability) visas.</p>
+    <div class="hero-links reveal d3">
+      <a class="btn btn-primary" href="https://github.com/acheamponge" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C18.9 4.7 19.9 5 19.9 5c.6 1.5.2 2.7.1 3 .8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/emmanuel-acheampong/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.4 2.6 4.4 6V21h-4v-5.3c0-1.3 0-3-1.85-3s-2.15 1.45-2.15 2.9V21H9z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="https://x.com/achampiong" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.6l-5.2-7.4L5.3 22H2.2l7.4-8.4L1.7 2h6.7l4.9 7zm-1.1 18h1.8L7.3 3.8H5.4z"/></svg>
+        @achampiong
+      </a>
+    </div>
+    <p class="press-start reveal d3" id="press-start" title="or try the Konami code">&#9654; PRESS START</p>
+  </div>
+  <div class="gridfloor" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01 · About</span>
+      <h2>Founder instincts, engineer's hands</h2>
+    </div>
+
+    <div class="about">
+      <div class="about-prose glass reveal">
+        <p>I started out building models, not talking about them. As <strong>co-founder and Head of AI at yShade.ai</strong>, a Google for Startups Black Founders Accelerator '24 company, I led development of computer vision algorithms trained on a <strong>12M+ image dataset</strong>, built to work across more than 100 skin shades. Shipping inclusive vision systems into e-commerce and beauty taught me that the hardest part of AI isn't the model; it's everything around it.</p>
+        <p>That's what pulled me into developer relations. I'm a <strong>founding member of the DevRel team for Managed AI at Crusoe</strong>, where my job is closing the distance between infrastructure and the open-source ecosystem: writing the integration myself, benchmarking it under real load, shipping the fix upstream, then generalizing it so the next team never hits the same wall.</p>
+        <p>My work now sits in the unglamorous parts of inference: cache discipline, tail latency, token economics, and the harness design that decides whether an agent is viable at scale. Open models, agentic systems, and the infrastructure underneath them.</p>
+      </div>
+
+      <dl class="facts glass reveal d1">
+        <div class="fact"><dt>Focus</dt><dd>Forward Deployed Engineering · DevRel Engineering · Developer Experiences · AI Engineering</dd></div>
+        <div class="fact"><dt>Now</dt><dd>Senior Manager, Developer Relations, Crusoe</dd></div>
+        <div class="fact"><dt>Previously</dt><dd>Co-founder &amp; Head of AI, yShade.ai</dd></div>
+        <div class="fact"><dt>Focus</dt><dd>Open models, agent harnesses, inference infrastructure</dd></div>
+        <div class="fact"><dt>Elsewhere</dt><dd><a class="mono" href="https://pypi.org/user/eacheampong/" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--glass-brd-lit)">pypi/eacheampong</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPROACH ===================== -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02 · How I work</span>
+      <h2>Forward-deployed, then generalized</h2>
+      <p>Developer experience doesn't get designed in a doc. It gets found by sitting with the team that's stuck, fixing the thing, and making the fix permanent.</p>
+    </div>
+
+    <div class="loop">
+      <div class="step glass reveal">
+        <span class="n">01</span>
+        <h3>Embed</h3>
+        <p>Work alongside the teams actually deploying: agent builders, ML platform teams, research groups. Their friction is the roadmap.</p>
+      </div>
+      <div class="step glass reveal d1">
+        <span class="n">02</span>
+        <h3>Build</h3>
+        <p>Write the integration or reference implementation in their stack, not a slide about it. LiteLLM, LangChain, Vercel AI SDK, MLflow, Pipecat.</p>
+      </div>
+      <div class="step glass reveal d2">
+        <span class="n">03</span>
+        <h3>Prove</h3>
+        <p>Benchmark under real load and publish the numbers (tokens, latency, dollars) with the methodology attached so anyone can rerun it.</p>
+      </div>
+      <div class="step glass reveal d3">
+        <span class="n">04</span>
+        <h3>Generalize</h3>
+        <p>Push it upstream and back into the SDK, docs, and cookbook so it stops being a one-off and becomes the default path.</p>
+      </div>
+    </div>
+
+    <div class="fd-note glass reveal">
+      <p><strong>The pattern I keep finding:</strong> most inference problems aren't model problems. They're harness problems: a flaky terminal, an uncached prompt, a missing provider entry in a gateway someone's whole platform routes through. Forward-deployed work is how you find those. Open source is how you make the fix outlive the engagement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORK ===================== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 · Open source</span>
+      <h2>What I build</h2>
+      <p>Integrations, agents, and SDKs I've built, mostly making Crusoe Managed Inference reachable from the tools developers already use.</p>
+    </div>
+
+    <div class="grid" id="projects">
+      <!-- data-repo drives the live star lookup; --lang-color sets the tag dot -->
+      <a class="card glass reveal" href="https://github.com/acheamponge/crusoe-litellm-gateway" target="_blank" rel="noopener" data-repo="crusoe-litellm-gateway">
+        <div class="card-top">
+          <h3>crusoe-litellm-gateway</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>Your own OpenAI-compatible AI gateway to Crusoe Managed Inference: LiteLLM proxy, Docker Compose, virtual keys, and fallbacks.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">gateway</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal d1" href="https://github.com/acheamponge/langchain-crusoe" target="_blank" rel="noopener" data-repo="langchain-crusoe">
+        <div class="card-top">
+          <h3>langchain-crusoe</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>A native LangChain integration for Crusoe Managed Inference: the <span class="mono">ChatCrusoe</span> chat model with streaming, async, tool calling, and structured output. On PyPI.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">langchain</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal d2" href="https://github.com/acheamponge/crusoe-ai-provider" target="_blank" rel="noopener" data-repo="crusoe-ai-provider">
+        <div class="card-top">
+          <h3>crusoe-ai-provider</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>A Crusoe Cloud managed inference provider for the Vercel AI SDK, drop-in for TypeScript and Next.js agent apps.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3178c6">TypeScript</span>
+          <span class="tag">vercel-ai-sdk</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal" href="https://github.com/acheamponge/mlflow-crusoe" target="_blank" rel="noopener" data-repo="mlflow-crusoe">
+        <div class="card-top">
+          <h3>mlflow-crusoe</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>An MLflow deployment plugin for Crusoe's managed inference API: route MLflow deployments straight at Crusoe endpoints.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">mlops</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal d1" href="https://github.com/acheamponge/crusoe-voice-agent" target="_blank" rel="noopener" data-repo="crusoe-voice-agent">
+        <div class="card-top">
+          <h3>crusoe-voice-agent</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>A browser voice agent on Crusoe Managed Inference: Pipecat with local Whisper STT and local Kokoro TTS. Only one API key needed.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">voice-ai</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal d2" href="https://github.com/acheamponge/deep-repo-agent" target="_blank" rel="noopener" data-repo="deep-repo-agent">
+        <div class="card-top">
+          <h3>deep-repo-agent</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>Chat with any GitHub repository: a long-context codebase agent powered by Crusoe Managed Inference.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">agents</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal" href="https://github.com/acheamponge/crusoe-huggingface-demos" target="_blank" rel="noopener" data-repo="crusoe-huggingface-demos">
+        <div class="card-top">
+          <h3>crusoe-huggingface-demos</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>Hugging Face Spaces demos showcasing Crusoe managed inference: LLM game battles, model arenas, voice, and agent demos.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">demos</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+
+      <a class="card glass reveal d1" href="https://github.com/acheamponge/crusoe-python-sdk" target="_blank" rel="noopener" data-repo="crusoe-python-sdk">
+        <div class="card-top">
+          <h3>crusoe-python-sdk</h3>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+        <p>The Crusoe Python SDK: typed access to Crusoe Cloud, with the ergonomics developers expect from a first-party client.</p>
+        <div class="card-foot">
+          <span class="tag" style="--lang-color:#3572A5">Python</span>
+          <span class="tag">sdk</span>
+          <span class="stars" aria-label="GitHub stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg><span class="star-n"></span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="upstream glass reveal">
+      <h3>Upstream contributions</h3>
+      <ul>
+        <li><span><a href="https://github.com/Portkey-AI/gateway/pull/1732" target="_blank" rel="noopener">Portkey AI Gateway</a>: added Crusoe Managed Inference as a provider in the open-source LLM gateway</span></li>
+        <li><span><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener">LiteLLM</a>: first-class provider support, so any LiteLLM-based tool can route to Crusoe models</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WRITING ===================== -->
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04 · Writing</span>
+      <h2>Things I've written</h2>
+      <p>Developer walkthroughs and benchmarks, mostly about what determines cost and latency once agents start calling tools.</p>
+    </div>
+
+    <div class="posts">
+      <a class="post glass reveal" href="https://www.crusoe.ai/resources/blog/running-nous-researchs-hermes-agent-on-crusoe-managed-inference" target="_blank" rel="noopener">
+        <span class="post-meta">Crusoe Engineering Blog · July 20, 2026</span>
+        <h3>The open agent stack: running Nous Research's Hermes Agent on Crusoe Managed Inference</h3>
+        <p>For agents that fan out parallel tool calls and run unattended, cache discipline and tail latency matter more than they do for a chatbot. A ten-minute walkthrough using two environment variables.</p>
+      </a>
+
+      <a class="post glass reveal d1" href="https://www.crusoe.ai/resources/blog/nvidia-nemotron-3-ultra-langchain-deep-agents-on-crusoe-managed-inference" target="_blank" rel="noopener">
+        <span class="post-meta">Crusoe Engineering Blog · July 8, 2026</span>
+        <h3>Frontier agents at 10x lower cost: NVIDIA Nemotron 3 Ultra + LangChain Deep Agents</h3>
+        <p>Nemotron 3 Ultra in a Deep Agents harness tuned for it hits top open-model accuracy at roughly a tenth of closed-model cost, and the tuning was all harness engineering, not fine-tuning.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEAKING ===================== -->
+<section id="speaking">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05 · Speaking</span>
+      <h2>Talks &amp; workshops</h2>
+      <p>Full speaker profile on <a href="https://sessionize.com/emmanuel-acheampong/" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent)">Sessionize</a>.</p>
+    </div>
+
+    <div class="posts">
+      <div class="talk glass reveal">
+        <h3>Inference in Production: Engineering LLM Serving for Latency, Throughput, and Reliability</h3>
+        <p>Inference looks simple from the outside: send a prompt, get a response. In production it's a systems engineering problem: KV cache pressure, autoscaling lag, batching tradeoffs, head-of-line blocking, tail latency.</p>
+        <div class="venues"><span class="venue">Workshop · 50 min</span></div>
+      </div>
+
+      <div class="talk glass reveal d1">
+        <h3>No Single Model to Rule Them All: Building Resilient AI Agents Across Open &amp; Closed LLMs</h3>
+        <p>No one model excels at every task and no single API guarantees uptime. Architecture decisions, failure modes, and performance tradeoffs of moving from a single-model prototype to a resilient multi-model agent.</p>
+        <div class="venues"><span class="venue">Session</span></div>
+      </div>
+
+      <div class="talk glass reveal d2">
+        <h3>Building Computer Vision AI Algorithms for 100 Skin Shades</h3>
+        <p>How we gathered the data, trained the models, and deployed computer vision for the beauty and fashion industry across more than 100 skin shades, building for inclusion from the dataset up.</p>
+        <div class="venues"><span class="venue">Session</span></div>
+      </div>
+    </div>
+
+    <div class="fd-note glass reveal" style="margin-top:1rem;">
+      <p><strong>Recent &amp; upcoming venues:</strong> WeAreDevelopers World Congress North America (San Jose, Sept 2026) · AI DevSummit + DeveloperWeek Management (South San Francisco, May 2026) · AI DevWorld (Santa Clara, 2023)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORING ===================== -->
+<section id="exploring">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06 · Exploring</span>
+      <h2>What I'm digging into</h2>
+    </div>
+
+    <div class="interests">
+      <div class="interest glass reveal">
+        <h3>Neocloud</h3>
+        <p>The new generation of AI-native clouds: purpose-built infrastructure, vertically integrated stacks, and what they change about how AI gets built and priced.</p>
+      </div>
+      <div class="interest glass reveal d1">
+        <h3>Agents</h3>
+        <p>Harnesses, tool-call loops, and token economics: the scaffolding around a model usually decides whether an agent is viable at scale.</p>
+      </div>
+      <div class="interest glass reveal d2">
+        <h3>Open models</h3>
+        <p>Frontier-class open weights, the harness engineering that closes the gap with closed models, and the economics that make them win.</p>
+      </div>
+      <div class="interest glass reveal d3">
+        <h3>Inference</h3>
+        <p>KV cache pressure, batching tradeoffs, tail latency, and cost per token: the systems engineering that decides what production AI actually costs.</p>
+      </div>
+      <div class="interest glass reveal d1">
+        <h3>Physical AI</h3>
+        <p>Models that touch the real world: robotics, world models, and vision-critical autonomous systems.</p>
+      </div>
+      <div class="interest glass reveal d2">
+        <h3>Computer vision</h3>
+        <p>The thread from yShade.ai: datasets, evaluation, and vision systems that hold up across lighting, atmospheric conditions, and real deployments.</p>
+      </div>
+      <div class="interest glass reveal d3">
+        <h3>Financial AI</h3>
+        <p>Models and agents in markets and financial systems: risk, forecasting, and the reliability bar production finance demands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07 · Contact</span>
+      <h2>Get in touch</h2>
+      <p>Happy to talk inference, integrations, agents, or developer experience, and always open to speaking invitations.</p>
+    </div>
+    <div class="contact-row reveal">
+      <a class="ico" href="https://github.com/acheamponge" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.4-3.8-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C18.9 4.7 19.9 5 19.9 5c.6 1.5.2 2.7.1 3 .8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+        github/acheamponge
+      </a>
+      <a class="ico" href="https://www.linkedin.com/in/emmanuel-acheampong/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2.06c4 0 4.4 2.6 4.4 6V21h-4v-5.3c0-1.3 0-3-1.85-3s-2.15 1.45-2.15 2.9V21H9z"/></svg>
+        linkedin
+      </a>
+      <a class="ico" href="https://x.com/achampiong" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.6l-5.2-7.4L5.3 22H2.2l7.4-8.4L1.7 2h6.7l4.9 7zm-1.1 18h1.8L7.3 3.8H5.4z"/></svg>
+        @achampiong
+      </a>
+      <a class="ico" href="https://sessionize.com/emmanuel-acheampong/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></svg>
+        speaking
+      </a>
+      <a class="ico" href="mailto:eacheampong@crusoe.ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6 9.5 7 9.5-7"/></svg>
+        email
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap inner">
+    <span>© <span id="yr">2026</span> Emmanuel Acheampong</span>
+    <span class="mono">Single HTML file · hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- theme (in-memory only, no storage APIs) ---------- */
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+  var theme = prefersLight.matches ? 'light' : 'dark';
+  var userChose = false;
+
+  function apply(t) {
+    theme = t;
+    root.setAttribute('data-theme', t);
+    btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme');
+  }
+  apply(theme);
+
+  btn.addEventListener('click', function () {
+    userChose = true;
+    apply(theme === 'dark' ? 'light' : 'dark');
+  });
+
+  prefersLight.addEventListener('change', function (e) {
+    if (!userChose) apply(e.matches ? 'light' : 'dark');
+  });
+
+  /* ---------- sticky header hairline ---------- */
+  var hdr = document.getElementById('hdr');
+  function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 8); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- scroll reveal ---------- */
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- live star counts, gracefully optional ---------- */
+  // Unauthenticated GitHub API: 60 req/hr per IP. One call.
+  // On failure (offline, rate limit, renamed repo) badges stay hidden, no broken UI.
+  fetch('https://api.github.com/users/acheamponge/repos?per_page=100&sort=updated')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (repos) {
+      var stars = {};
+      repos.forEach(function (r) { stars[r.name.toLowerCase()] = r.stargazers_count; });
+      document.querySelectorAll('[data-repo]').forEach(function (card) {
+        var n = stars[card.dataset.repo.toLowerCase()];
+        if (typeof n === 'number' && n > 0) {
+          card.querySelector('.star-n').textContent = n;
+          card.querySelector('.stars').classList.add('on');
+        }
+      });
+    })
+    .catch(function () { /* static fallback */ });
+
+  /* ---------- footer year ---------- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+
+// ===== 90s arcade layer =====
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scatter twinkling pixel stars (fixed seed-ish spread, cheap DOM)
+  var field = document.querySelector('.starfield');
+  if (field && !reduced) {
+    var n = window.innerWidth < 620 ? 24 : 48;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i');
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 100) + '%';
+      s.style.animationDelay = (Math.random() * 2.4).toFixed(2) + 's';
+      field.appendChild(s);
+    }
+  }
+
+  // "DEPLOYED" popup each time the engineer completes the last mile
+  var walker = document.querySelector('.deployer');
+  if (walker && !reduced) {
+    walker.addEventListener('animationiteration', function (e) {
+      if (e.animationName !== 'deploy-walk') return;
+      var pop = document.createElement('div');
+      pop.className = 'score-pop';
+      pop.style.left = 'auto';
+      pop.style.right = '16px';
+      pop.style.transform = 'none';
+      pop.style.top = 'auto';
+      pop.style.bottom = '70px';
+      pop.style.fontSize = '.6rem';
+      pop.textContent = 'DEPLOYED TO PROD ✓';
+      document.body.appendChild(pop);
+      setTimeout(function () { pop.remove(); }, 1700);
+    });
+  }
+
+  // Retro mode toggle + arcade score popup
+  function toggleRetro() {
+    document.body.classList.toggle('retro');
+    var pop = document.createElement('div');
+    pop.className = 'score-pop';
+    pop.textContent = document.body.classList.contains('retro') ? '+1000 RETRO MODE' : 'GAME PAUSED';
+    document.body.appendChild(pop);
+    setTimeout(function () { pop.remove(); }, 1700);
+  }
+
+  // PRESS START click = instant retro mode
+  var ps = document.getElementById('press-start');
+  if (ps) ps.addEventListener('click', toggleRetro);
+
+  // Konami code: up up down down left right left right B A
+  var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  var pos = 0;
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = (k === seq[pos]) ? pos + 1 : (k === seq[0] ? 1 : 0);
+    if (pos === seq.length) { pos = 0; toggleRetro(); }
+  });
+})();
+</script>
+</body>
+</html>
