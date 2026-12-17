@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+  <defs>
+    <polygon id="burst" points="31.0,2.0 36.8,9.3 45.5,5.9 46.9,15.1 56.1,16.5 52.7,25.2 60.0,31.0 52.7,36.8 56.1,45.5 46.9,46.9 45.5,56.1 36.8,52.7 31.0,60.0 25.2,52.7 16.5,56.1 15.1,46.9 5.9,45.5 9.3,36.8 2.0,31.0 9.3,25.2 5.9,16.5 15.1,15.1 16.5,5.9 25.2,9.3" stroke-linejoin="round"/>
+  </defs>
+  <use xlink:href="#burst" href="#burst" transform="translate(3 3)" fill="#ff4d8d" stroke="#170f2e" stroke-width="3"/>
+  <use xlink:href="#burst" href="#burst" fill="#ffd93d" stroke="#170f2e" stroke-width="3"/>
+  <g transform="translate(5.5 0) skewX(-10)" fill-rule="evenodd" stroke="#170f2e" stroke-width="1" stroke-linejoin="round">
+    <path transform="translate(1.6 1.6)" fill="#3de0e0" d="M13 19H29V24.5H19.5V29H27V34H19.5V38.5H29V44H13Z M30 44L36.5 19H43.5L50 44H44L42.8 39.5H37.2L36 44Z M38.4 34.5H41.6L40 28Z"/>
+    <path fill="#170f2e" d="M13 19H29V24.5H19.5V29H27V34H19.5V38.5H29V44H13Z M30 44L36.5 19H43.5L50 44H44L42.8 39.5H37.2L36 44Z M38.4 34.5H41.6L40 28Z"/>
+  </g>
+</svg>
